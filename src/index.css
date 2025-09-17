@@ -1,13 +1,40 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.clip-diagonal {
+  /* Fluid diagonal using viewport units */
+  clip-path: polygon(0 100%, 100% 0, 100% 100%);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+/* Make diagonal deeper on small screens */
+@media (max-width: 768px) {
+  .clip-diagonal {
+    clip-path: polygon(0 100%, 100% 15vh, 100% 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .clip-diagonal {
+    clip-path: polygon(0 100%, 100% 0vh, 100% 100%);
+  }
+}
+
+
+
+
+.mySwiper .swiper-pagination {
+  position: relative !important; /* keeps bullets below */
+  margin-top: 100px;              /* space between slides and bullets */
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.mySwiper .swiper-pagination-bullet {
+  @apply inline-block w-10 h-1 bg-gray-400 rounded-full opacity-100;
+}
+
+.mySwiper .swiper-pagination-bullet-active {
+  @apply bg-yellow-400;
 }
